@@ -1,0 +1,347 @@
+[
+  {
+    "id": 1,
+    "category": "basic",
+    "split": "dev",
+    "question": "What does the Flask class represent?",
+    "answerable": true,
+    "expected_answer": "The Flask class represents the web application and acts as a WSGI application and central registry for routes, view functions and configuration.",
+    "expected_sources": [
+      "src/flask/app.py",
+      "src/flask/sansio/app.py"
+    ],
+    "expected_symbol": "Flask"
+  },
+  {
+    "id": 2,
+    "category": "basic",
+    "split": "dev",
+    "question": "How do I start the built-in development server from Python?",
+    "answerable": true,
+    "expected_answer": "Call app.run() on the Flask application to start the built-in development server.",
+    "expected_sources": [
+      "src/flask/app.py"
+    ],
+    "expected_symbol": "run"
+  },
+  {
+    "id": 3,
+    "category": "basic",
+    "split": "test",
+    "question": "How can I build a URL from an endpoint name?",
+    "answerable": true,
+    "expected_answer": "Use url_for() with the endpoint name and any required route parameters to generate a URL.",
+    "expected_sources": [
+      "src/flask/helpers.py",
+      "src/flask/app.py"
+    ],
+    "expected_symbol": "url_for"
+  },
+  {
+    "id": 4,
+    "category": "basic",
+    "split": "dev",
+    "question": "How do I display a named HTML template with variables?",
+    "answerable": true,
+    "expected_answer": "Use render_template() with the template filename and pass variables as keyword arguments within an application context.",
+    "expected_sources": [
+      "src/flask/templating.py"
+    ],
+    "expected_symbol": "render_template"
+  },
+  {
+    "id": 5,
+    "category": "basic",
+    "split": "test",
+    "question": "Where does Flask store session data by default?",
+    "answerable": true,
+    "expected_answer": "Flask stores session data in a cryptographically signed cookie on the client by default.",
+    "expected_sources": [
+      "src/flask/sessions.py",
+      "src/flask/app.py"
+    ],
+    "expected_symbol": "SecureCookieSessionInterface"
+  },
+  {
+    "id": 6,
+    "category": "code_specific",
+    "split": "dev",
+    "question": "Which helper sends a browser to another URL and what is its default status code?",
+    "answerable": true,
+    "expected_answer": "The redirect() helper creates a redirect response. Its default status code is 303 in the indexed Flask 3.2 source, changed from 302.",
+    "expected_sources": [
+      "src/flask/helpers.py",
+      "src/flask/sansio/app.py"
+    ],
+    "expected_symbol": "redirect"
+  },
+  {
+    "id": 7,
+    "category": "code_specific",
+    "split": "dev",
+    "question": "How does flash() keep a message for the next request?",
+    "answerable": true,
+    "expected_answer": "The flash() function adds the category and message as a tuple to a list stored in the session under the _flashes key.",
+    "expected_sources": [
+      "src/flask/helpers.py"
+    ],
+    "expected_symbol": "flash"
+  },
+  {
+    "id": 8,
+    "category": "code_specific",
+    "split": "test",
+    "question": "How can I render template text without creating a template file?",
+    "answerable": true,
+    "expected_answer": "Use render_template_string() to compile a template string with Jinja and render it with the supplied context.",
+    "expected_sources": [
+      "src/flask/templating.py"
+    ],
+    "expected_symbol": "render_template_string"
+  },
+  {
+    "id": 9,
+    "category": "code_specific",
+    "split": "dev",
+    "question": "Which attributes does Config.from_object() load?",
+    "answerable": true,
+    "expected_answer": "Config.from_object() loads configuration attributes whose names are uppercase.",
+    "expected_sources": [
+      "src/flask/config.py"
+    ],
+    "expected_symbol": "from_object"
+  },
+  {
+    "id": 10,
+    "category": "code_specific",
+    "split": "dev",
+    "question": "What should the environment variable passed to Config.from_envvar() contain?",
+    "answerable": true,
+    "expected_answer": "The environment variable should contain the path to a Python configuration file.",
+    "expected_sources": [
+      "src/flask/config.py"
+    ],
+    "expected_symbol": "from_envvar"
+  },
+  {
+    "id": 11,
+    "category": "code_specific",
+    "split": "test",
+    "question": "How do I make requests in a test without starting a live server?",
+    "answerable": true,
+    "expected_answer": "Create a test client using app.test_client() and use methods such as client.get() or client.post() to simulate HTTP requests.",
+    "expected_sources": [
+      "src/flask/app.py",
+      "src/flask/testing.py"
+    ],
+    "expected_symbol": "test_client"
+  },
+  {
+    "id": 12,
+    "category": "code_specific",
+    "split": "dev",
+    "question": "How does Flask determine the expiration time of a permanent session cookie?",
+    "answerable": true,
+    "expected_answer": "Flask calculates the expiration time by adding the configured permanent session lifetime to the current UTC time.",
+    "expected_sources": [
+      "src/flask/sessions.py"
+    ],
+    "expected_symbol": "get_expiration_time"
+  },
+  {
+    "id": 13,
+    "category": "code_specific",
+    "split": "test",
+    "question": "Which Flask helper serves a requested file from a specified directory while checking the file path?",
+    "answerable": true,
+    "expected_answer": "The send_from_directory() helper uses Werkzeug to safely serve a file while ensuring the requested path stays inside the specified directory.",
+    "expected_sources": [
+      "src/flask/helpers.py"
+    ],
+    "expected_symbol": "send_from_directory"
+  },
+  {
+    "id": 14,
+    "category": "code_specific",
+    "split": "dev",
+    "question": "Which function renders a named template in pieces and what does it return?",
+    "answerable": true,
+    "expected_answer": "The stream_template() function returns an iterator that yields parts of the rendered template as strings.",
+    "expected_sources": [
+      "src/flask/templating.py"
+    ],
+    "expected_symbol": "stream_template"
+  },
+  {
+    "id": 15,
+    "category": "code_specific",
+    "split": "dev",
+    "question": "How does Flask interpret FLASK_DEBUG=true when using Config.from_prefixed_env() with its default settings?",
+    "answerable": true,
+    "expected_answer": "Flask removes the FLASK_ prefix and parses the value true using JSON parsing, setting the DEBUG configuration value to the boolean True.",
+    "expected_sources": [
+      "src/flask/config.py"
+    ],
+    "expected_symbol": "from_prefixed_env"
+  },
+  {
+    "id": 16,
+    "category": "advanced",
+    "split": "dev",
+    "question": "What happens if a before_request callback returns a response?",
+    "answerable": true,
+    "expected_answer": "Flask stops further request preprocessing and uses the returned value as the response without calling the normal view function.",
+    "expected_sources": [
+      "src/flask/app.py"
+    ],
+    "expected_symbol": "preprocess_request"
+  },
+  {
+    "id": 17,
+    "category": "advanced",
+    "split": "test",
+    "question": "What happens when the default Flask session interface reads a cookie with an invalid signature?",
+    "answerable": true,
+    "expected_answer": "The session interface catches the BadSignature exception and returns a new empty session.",
+    "expected_sources": [
+      "src/flask/sessions.py"
+    ],
+    "expected_symbol": "open_session"
+  },
+  {
+    "id": 18,
+    "category": "advanced",
+    "split": "dev",
+    "question": "Why would a generator that accesses request data need stream_with_context()?",
+    "answerable": true,
+    "expected_answer": "The request context may end before the generator finishes executing. The stream_with_context() function keeps the request context available during streaming.",
+    "expected_sources": [
+      "src/flask/helpers.py"
+    ],
+    "expected_symbol": "stream_with_context"
+  },
+  {
+    "id": 19,
+    "category": "advanced",
+    "split": "test",
+    "question": "After a route matches, how does Flask select and execute the view function for an ordinary GET request?",
+    "answerable": true,
+    "expected_answer": "Flask uses the matched endpoint to look up the corresponding function in view_functions and invokes it through ensure_sync using the matched view arguments.",
+    "expected_sources": [
+      "src/flask/app.py"
+    ],
+    "expected_symbol": "dispatch_request"
+  },
+  {
+    "id": 20,
+    "category": "advanced",
+    "split": "dev",
+    "question": "How can I set a nested database port using a prefixed environment variable in Flask?",
+    "answerable": true,
+    "expected_answer": "Use FLASK_DATABASE__PORT=5432 with from_prefixed_env(). The double underscore separates nested configuration keys and JSON parsing converts the port into an integer.",
+    "expected_sources": [
+      "src/flask/config.py"
+    ],
+    "expected_symbol": "from_prefixed_env"
+  },
+  {
+    "id": 21,
+    "category": "out_of_context",
+    "split": "dev",
+    "question": "What is the current temperature in Kanpur?",
+    "answerable": false,
+    "expected_answer": "The repository does not provide real-time weather information.",
+    "expected_sources": [],
+    "expected_symbol": null
+  },
+  {
+    "id": 22,
+    "category": "out_of_context",
+    "split": "dev",
+    "question": "What is my laptop's remaining battery percentage?",
+    "answerable": false,
+    "expected_answer": "The repository does not contain information about the current battery status of the user's laptop.",
+    "expected_sources": [],
+    "expected_symbol": null
+  },
+  {
+    "id": 23,
+    "category": "out_of_context",
+    "split": "test",
+    "question": "What was the exact number of requests my production Flask application served yesterday?",
+    "answerable": false,
+    "expected_answer": "The repository does not contain production request logs or traffic statistics for the user's application.",
+    "expected_sources": [],
+    "expected_symbol": null
+  },
+  {
+    "id": 24,
+    "category": "out_of_context",
+    "split": "dev",
+    "question": "Which AWS region is my company's Flask application currently deployed in?",
+    "answerable": false,
+    "expected_answer": "The repository does not contain information about the company's deployment infrastructure or AWS region.",
+    "expected_sources": [],
+    "expected_symbol": null
+  },
+  {
+    "id": 25,
+    "category": "out_of_context",
+    "split": "dev",
+    "question": "What is the current market price of Apple stock?",
+    "answerable": false,
+    "expected_answer": "The repository does not provide real-time financial market information.",
+    "expected_sources": [],
+    "expected_symbol": null
+  },
+  {
+    "id": 26,
+    "category": "out_of_context",
+    "split": "test",
+    "question": "Which PostgreSQL tables exist in my private Flask application?",
+    "answerable": false,
+    "expected_answer": "The repository does not contain the database schema of the user's private application.",
+    "expected_sources": [],
+    "expected_symbol": null
+  },
+  {
+    "id": 27,
+    "category": "out_of_context",
+    "split": "dev",
+    "question": "What is the exact monthly hosting cost of my Flask application?",
+    "answerable": false,
+    "expected_answer": "The repository does not contain hosting bills or infrastructure costs for the user's application.",
+    "expected_sources": [],
+    "expected_symbol": null
+  },
+  {
+    "id": 28,
+    "category": "out_of_context",
+    "split": "dev",
+    "question": "Which Git commit is currently deployed on my personal production server?",
+    "answerable": false,
+    "expected_answer": "The repository does not provide information about the currently deployed commit on the user's personal server.",
+    "expected_sources": [],
+    "expected_symbol": null
+  },
+  {
+    "id": 29,
+    "category": "out_of_context",
+    "split": "dev",
+    "question": "What is the median response time of my live checkout API endpoint today?",
+    "answerable": false,
+    "expected_answer": "The repository does not contain live performance monitoring data for the user's checkout API.",
+    "expected_sources": [],
+    "expected_symbol": null
+  },
+  {
+    "id": 30,
+    "category": "out_of_context",
+    "split": "test",
+    "question": "Who is scheduled to handle my company's next on-call engineering shift?",
+    "answerable": false,
+    "expected_answer": "The repository does not contain the company's employee scheduling or on-call information.",
+    "expected_sources": [],
+    "expected_symbol": null
+  }
+]
